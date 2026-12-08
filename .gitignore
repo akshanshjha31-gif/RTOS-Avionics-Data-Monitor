@@ -26,3 +26,6 @@ Thumbs.db
 
 # PlatformIO
 .pio/
+
+# HIL run output (avsim)
+/hil_logs/

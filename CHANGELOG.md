@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 semantic versioning.
 
+## [Unreleased]
+
+### Added
+- `tools/simulator` (avsim): PC tool for the ICD-001 link. Monitor and
+  decode, commands, 50 Hz simulated sensor stream, automated HIL-01..11
+  scenarios with Markdown report and CSV frame log, and a virtual MCU for
+  use without hardware. Not yet run against the board.
+
 ## [0.1.0] - 2026-12-08
 
 Initial firmware baseline. Host-verified only; not yet run on hardware.

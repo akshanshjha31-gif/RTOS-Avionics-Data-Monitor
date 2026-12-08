@@ -10,7 +10,7 @@ An educational, avionics-style sensor acquisition and health-monitoring prototyp
 | Host unit tests | 93 cases in 11 suites. All pass under AddressSanitizer and UBSan |
 | Static analysis | cppcheck clean |
 | **On-target verification** | **Not done yet.** Nothing in this repository has run on hardware so far |
-| Python PC simulator | Not started. The next stage, built against the ICD |
+| Python PC simulator | Written (`tools/simulator`). Tested against the protocol spec and a virtual MCU, not yet against the board |
 
 See `docs/verification/test_report.md` for exactly what has been verified and how.
 
@@ -135,7 +135,18 @@ powershell -ExecutionPolicy Bypass -File tools/run_static_analysis.ps1
 
 ## 6. Python simulator
 
-Not implemented yet. It is the next stage, built against `docs/interface_control_document.md`. Until then, the firmware runs stand-alone in PHYSICAL mode and emits binary diagnostic frames on USART1 at 115200 8N1. A plain terminal shows these as unreadable binary.
+`tools/simulator` holds the PC tool. It decodes the binary frames the board sends on USART1 (115200 8N1), sends commands and simulated sensor data, and runs the HIL scenarios. A plain terminal shows those frames as unreadable binary.
+
+```powershell
+cd tools\simulator
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m avsim ports
+.venv\Scripts\python -m avsim --port COM5 monitor
+.venv\Scripts\python -m avsim --port COM5 hil all
+```
+
+`--port virtual` runs the tool against a built-in model of the board, without hardware. See `tools/simulator/README.md`.
 
 ## Configuration
 
