@@ -1,0 +1,49 @@
+requirement_id,source_modules,verification_cases,method,status
+SYS-001,task_acquisition.c;mpu6050.c,HIL-01,T,Pending HIL
+SYS-002,task_comm_rx.c;bsp_uart.c,HIL-03,T,Pending HIL
+SYS-003,task_health.c;health_eval.c;fault_manager.c,HIL-02..HIL-10,T,Pending HIL
+SYS-004,fault_manager.c;task_acquisition.c,HIL-05..HIL-10,T,Pending HIL
+SYS-005,task_diagnostics.c;app_tasks.c(diag_post),HIL-10;SDD-3,T+A,Pending HIL
+SW-SNS-001,mpu6050.c,UT-MPU-002,T,Verified (host)
+SW-SNS-002,mpu6050.c,UT-MPU-001;UT-MPU-004,T,Verified (host)
+SW-SNS-003,mpu6050.c;bsp_i2c.c,UT-MPU-003;UT-MPU-005;UT-MPU-007,T+I,Verified (host); HW pending
+SW-SNS-004,sensor_convert.c,UT-CONV-001..UT-CONV-005,T,Verified (host)
+SW-ACQ-001,task_acquisition.c,HIL-01;inspection,I+T,Pending HIL
+SW-ACQ-002,task_acquisition.c;task_processing.c,HIL-01,I+T,Pending HIL
+SW-ACQ-003,task_acquisition.c;task_comm_rx.c,HIL-07,T,Pending HIL
+SW-ACQ-004,task_acquisition.c;task_health.c;bsp_timing.c,HIL-01,T,Pending HIL
+SW-COM-001,packet.c;msg_codec.c,UT-PKT-001..UT-PKT-004;UT-MSG-006,T,Verified (host)
+SW-COM-002,packet.c,UT-PKT-009;UT-PKT-013;UT-PKT-014,T,Verified (host)
+SW-COM-003,crc16.c;packet.c,UT-CRC-001..UT-CRC-005;UT-PKT-005;UT-PKT-006,T,Verified (host)
+SW-COM-004,packet.c;msg_codec.c,UT-PKT-007;UT-MSG-001;UT-MSG-003,T,Verified (host)
+SW-COM-005,seq_tracker.c;task_comm_rx.c,UT-SEQ-001..UT-SEQ-008,T,Verified (host)
+SW-COM-006,packet.c;task_comm_rx.c,UT-PKT-010;UT-PKT-011,T,Verified (host)
+SW-COM-007,task_comm_rx.c;msg_codec.c,HIL-03,T,Pending HIL
+SW-VAL-001,validation.c,UT-VAL-002,T,Verified (host)
+SW-VAL-002,validation.c,UT-VAL-003,T,Verified (host)
+SW-VAL-003,validation.c,UT-VAL-004..UT-VAL-007,T,Verified (host)
+SW-VAL-004,validation.c;task_comm_rx.c,HIL-09,I+T,Pending HIL
+SW-PRC-001,processing.c,UT-PROC-001..UT-PROC-003,T,Verified (host)
+SW-PRC-002,processing.c,UT-PROC-011,T,Verified (host)
+SW-PRC-003,processing.c,UT-PROC-004..UT-PROC-007,T,Verified (host)
+SW-PRC-004,processing.c;task_processing.c,UT-PROC-012,T,Verified (host)
+SW-PRC-005,processing.c;sensor_convert.c,UT-PROC-008..UT-PROC-010;UT-CONV-007,T,Verified (host)
+SW-PRC-006,processing.h;software_design.md,inspection,I,Verified (I)
+SW-MON-001,health_eval.c,UT-HLT-002;UT-HLT-008;HIL-06,T,Verified (host); HIL pending
+SW-MON-002,health_eval.c,UT-HLT-003;HIL-08,T,Verified (host); HIL pending
+SW-MON-003,health_eval.c,UT-HLT-004,T,Verified (host)
+SW-MON-004,health_eval.c,UT-HLT-006;UT-HLT-007,T,Verified (host)
+SW-MON-005,app_config.h,inspection,I,Verified (I)
+SW-MON-006,sys_counters.h;fault_injection.c;bsp_uart.c,inspection;disassembly (LDREX/STREX),I+A,Verified (A/I)
+SW-FLT-001,fault_manager.c,UT-FM-002;UT-FM-005,T,Verified (host)
+SW-FLT-002,fault_manager.c,UT-FM-003;UT-FM-004;UT-FM-010,T,Verified (host)
+SW-FLT-003,fault_manager.c,UT-FM-007;UT-FM-008,T,Verified (host)
+SW-FLT-004,fault_manager.c,UT-FM-006;UT-FM-011,T,Verified (host)
+SW-FLT-005,task_health.c;bsp_watchdog.c;crash_record.c,HIL-08,T,Pending HIL
+SW-DIA-001,task_health.c;task_processing.c;msg_codec.c,UT-MSG-005;HIL-01,T,Verified (host encoders); HIL pending
+SW-DIA-002,app_tasks.c(diag_post),inspection;HIL-10,I+T,Verified (I); HIL pending
+SW-DIA-003,task_diagnostics.c;bsp_uart.c,inspection,I,Verified (I)
+SW-RTOS-001,FreeRTOSConfig.h;app_tasks.c;linker script,build symbol analysis,I+A,Verified (A)
+SW-RTOS-002,all task_*.c,inspection,I,Verified (I)
+SW-RTOS-003,bsp_uart.c;hal_timebase_tim4.c,inspection,I,Verified (I)
+SW-TST-001,fault_injection.c;task_comm_rx.c,UT-FI-001..UT-FI-006;HIL-05;HIL-08,T+I,Verified (host); HIL pending

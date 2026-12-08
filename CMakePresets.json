@@ -1,0 +1,57 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "fw-base",
+            "hidden": true,
+            "generator": "Ninja",
+            "toolchainFile": "${sourceDir}/cmake/arm-none-eabi-gcc.cmake",
+            "binaryDir": "${sourceDir}/build/${presetName}"
+        },
+        {
+            "name": "fw-debug",
+            "displayName": "Firmware - Debug (STM32F103)",
+            "inherits": "fw-base",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+        },
+        {
+            "name": "fw-release",
+            "displayName": "Firmware - Release (STM32F103)",
+            "inherits": "fw-base",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+        },
+        {
+            "name": "fw-release-nofi",
+            "displayName": "Firmware - Release, fault injection compiled out",
+            "inherits": "fw-base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "FW_FAULT_INJECTION": "OFF"
+            }
+        },
+        {
+            "name": "host-tests",
+            "displayName": "Host unit tests (native gcc)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_COMPILER": "gcc"
+            }
+        }
+    ],
+    "buildPresets": [
+        { "name": "fw-debug",        "configurePreset": "fw-debug" },
+        { "name": "fw-release",      "configurePreset": "fw-release" },
+        { "name": "fw-release-nofi", "configurePreset": "fw-release-nofi" },
+        { "name": "host-tests",      "configurePreset": "host-tests" }
+    ],
+    "testPresets": [
+        {
+            "name": "host-tests",
+            "configurePreset": "host-tests",
+            "output": { "outputOnFailure": true, "verbosity": "default" }
+        }
+    ]
+}

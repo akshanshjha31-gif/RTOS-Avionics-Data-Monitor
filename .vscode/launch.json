@@ -1,0 +1,60 @@
+{
+    // Requires the Cortex-Debug extension (marus25.cortex-debug), OpenOCD and
+    // arm-none-eabi-gdb on PATH (or set cortex-debug.armToolchainPath and
+    // cortex-debug.openocdPath in your *user* settings).
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug: OpenOCD + ST-Link",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/fw-debug/firmware/firmware.elf",
+            "configFiles": ["interface/stlink.cfg", "target/stm32f1x.cfg"],
+            "preLaunchTask": "Build firmware (Debug)",
+            "runToEntryPoint": "main",
+            "rtos": "FreeRTOS",
+            // Peripheral register view: point this at STM32F103.svd from your
+            // STM32CubeCLT installation (path depends on your machine).
+            // "svdFile": "<path-to>/STM32F103.svd",
+            "showDevDebugOutput": "none"
+        },
+        {
+            "name": "Debug: OpenOCD + ST-Link (clone MCU)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/fw-debug/firmware/firmware.elf",
+            "openOCDPreConfigLaunchCommands": ["set CPUTAPID 0x2ba01477"],
+            "configFiles": ["interface/stlink.cfg", "target/stm32f1x.cfg"],
+            "preLaunchTask": "Build firmware (Debug)",
+            "runToEntryPoint": "main",
+            "rtos": "FreeRTOS"
+        },
+        {
+            "name": "Attach: OpenOCD (running target, no reset)",
+            "type": "cortex-debug",
+            "request": "attach",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/fw-debug/firmware/firmware.elf",
+            "configFiles": ["interface/stlink.cfg", "target/stm32f1x.cfg"],
+            "rtos": "FreeRTOS"
+        },
+        {
+            "name": "Debug: ST-LINK_gdbserver (STM32CubeCLT)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "stlink",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/fw-debug/firmware/firmware.elf",
+            "device": "STM32F103C8",
+            "interface": "swd",
+            "preLaunchTask": "Build firmware (Debug)",
+            "runToEntryPoint": "main",
+            "rtos": "FreeRTOS"
+        }
+    ]
+}

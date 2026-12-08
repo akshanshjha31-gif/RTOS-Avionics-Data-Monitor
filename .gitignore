@@ -1,0 +1,25 @@
+# Build output
+/build/
+*.elf
+*.hex
+*.bin
+*.map
+*.o
+*.obj
+*.su
+*.d
+
+# Tool reports
+env_report.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Editors / OS
+.vscode/*.log
+.vscode/c_cpp_properties.json
+.DS_Store
+Thumbs.db
