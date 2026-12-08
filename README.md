@@ -2,8 +2,6 @@
 
 An educational, avionics-style sensor acquisition and health-monitoring prototype. It runs on an **STM32F103C8T6 (Blue Pill)** with **FreeRTOS**, reads an **MPU-6050** IMU over I2C, and talks to a PC over a framed, CRC-protected UART protocol.
 
-> **Educational prototype, not flight equipment.** The development process borrows DO-178C-style ideas (requirements, traceability, verification records), but **no DO-178B/C compliance or certification is claimed**.
-
 ## Current status (v0.1.0)
 
 | Area | Status |
